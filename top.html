@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top Rated Books</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="public/css/Mainstyle.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="public/js/main.js" defer></script>
+  <script src="public/js/top.js" defer></script>
+</head>
+<body>
+
+
+<nav class="navbar navbar-expand-lg custom-navbar">
+  <div class="container">
+    <button id="themeToggle" class="theme-toggle">🌙</button>
+    <a class="navbar-brand fw-bold" href="index.html">Read & Rate</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="genres.html">Genres</a></li>
+        <li class="nav-item"><a class="nav-link" href="Review.html">Reviews</a></li>
+        <li class="nav-item"><a class="nav-link active" href="top.html">Top</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+
+
+      <form class="d-flex me-3" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search here..">
+        <button class="btn btn-outline-light" type="submit"><i class="fas fa-search"></i></button>
+      </form>
+      <a href="#" class="btn btn-outline-light me-2" data-bs-toggle="modal" data-bs-target="#loginModal">
+        <i class="fas fa-sign-in-alt"></i> Login
+      </a>
+      <a href="#" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#registerModal">
+        <i class="fas fa-user-plus"></i> Register
+      </a>
+    </div>
+  </div>
+</nav>
+
+
+<main class="container my-5">
+  <section class="top-rated-section">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+      <h2 class="top-rated-header">Top Rated Books</h2>
+      <div class="d-flex gap-2 mt-2 mt-lg-0">
+        <select id="genreFilter" class="form-select">
+          <option value="all">All Genres</option>
+          <option value="Fantasy">Fantasy</option>
+          <option value="Mystery">Mystery</option>
+          <option value="Fiction">Fiction</option>
+          <option value="Romance">Romance</option>
+          <option value="Science Fiction">Science Fiction</option>
+          <option value="Non-fiction">Non-fiction</option>
+          <option value="Horror">Horror</option>
+        </select>
+
+        <select id="sortRating" class="form-select">
+          <option value="desc">Highest Rating</option>
+          <option value="asc">Lowest Rating</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="top-rated-cards books-grid" id="booksContainer">
+
+    </div>
+  </section>
+</main>
+
+
+<footer class="bg-dark text-light py-5 mt-5 w-100">
+  <div class="container-fluid">
+    <div class="row justify-content-center px-3">
+
+      <div class="col-12 col-md-6 mb-4">
+        <h2 class="fw-bold mb-2">Read & Rate</h2>
+        <p class="fst-italic mb-3">“Every story deserves to be heard — and rated.”</p>
+
+        <div class="d-flex gap-3">
+          <a href="#" class="text-light"><i class="fab fa-facebook fa-lg"></i></a>
+          <a href="#" class="text-light"><i class="fab fa-twitter fa-lg"></i></a>
+          <a href="#" class="text-light"><i class="fab fa-instagram fa-lg"></i></a>
+          <a href="#" class="text-light"><i class="fab fa-tiktok fa-lg"></i></a>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-5 offset-md-1">
+        <p class="mb-1 text-secondary">Developed by:</p>
+
+        <p class="fw-semibold fs-5 mb-3">
+          <a href="#" class="text-warning text-decoration-none" title="Frontend & Design">Aknur</a> ·
+          <a href="#" class="text-info text-decoration-none" title="JavaScript & Logic">Gulnaz</a> ·
+          <a href="#" class="text-success text-decoration-none" title="UI & Integration">Ulan</a>
+        </p>
+
+        <div class="row small text-secondary g-1">
+          <div class="col-6">Aknur — JavaScript & Logic </div>
+          <div class="col-6">Gulnaz — Frontend & DesignJ</div>
+          <div class="col-6">Ulan — UI & Integration</div>
+        </div>
+
+        <p class="text-secondary small mt-3 mb-0">
+          &copy; 2025 Read & Rate — made with ❤️ for book lovers everywhere.
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="loginModalLabel">Login</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm">
+          <div class="mb-3">
+            <label for="loginEmail" class="form-label">Email</label>
+            <input type="email" class="form-control" id="loginEmail" required>
+            <div class="invalid-feedback">Please enter a valid email.</div>
+          </div>
+          <div class="mb-3">
+            <label for="loginPassword" class="form-label">Password</label>
+            <input type="password" class="form-control" id="loginPassword" required>
+            <div class="invalid-feedback">Password must be at least 8 characters.</div>
+                      </div>
+          <button type="submit" class="btn btn-success w-100">Login</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-dark text-white">
+        <h5 class="modal-title" id="registerModalLabel"><i class="fas fa-user-plus"></i> User Registration</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="registerForm" novalidate>
+          <div class="mb-3">
+            <label for="regName" class="form-label">Full Name</label>
+            <input type="text" id="regName" class="form-control" placeholder="Enter your full name" required>
+            <div class="invalid-feedback">Please enter your full name.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="regEmail" class="form-label">Email Address</label>
+            <input type="email" id="regEmail" class="form-control" placeholder="example@mail.com" required>
+            <div class="invalid-feedback">Please enter a valid email address.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="regPassword" class="form-label">Password</label>
+            <input type="password" id="regPassword" class="form-control" placeholder="Min 8 characters" required minlength="8">
+            <div class="invalid-feedback">Password must be at least 8 characters.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="confirmPassword" class="form-label">Confirm Password</label>
+            <input type="password" id="confirmPassword" class="form-control" placeholder="Re-enter password" required>
+            <div class="invalid-feedback">Passwords do not match.</div>
+          </div>
+
+          <button type="submit" class="btn btn-success w-100">Register</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

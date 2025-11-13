@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Read & Rate — Club</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="public/css/Mainstyle.css">
+  <link rel="stylesheet" href="public/css/club.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+   <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+  <script src="public/js/main.js" defer></script>
+ 
+
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg custom-navbar">
+    <div class="container">
+      <button id="themeToggle" class="theme-toggle">🌙</button>
+      <a class="navbar-brand fw-bold" href="index.html">Read & Rate</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="genres.html">Genres</a></li>
+          <li class="nav-item"><a class="nav-link" href="Review.html">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link" href="top.html">Top</a></li>
+          <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+        </ul>
+
+        <form class="d-flex me-3" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search here..">
+          <button class="btn btn-outline-light" type="submit"><i class="fas fa-search"></i></button>
+        </form>
+
+        <a href="#" class="btn btn-outline-light me-2" data-bs-toggle="modal" data-bs-target="#loginModal">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </a>
+        <a href="#" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#registerModal">
+          <i class="fas fa-user-plus"></i> Register
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="loginModalLabel">Login</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="loginForm">
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label">Email</label>
+              <input type="email" class="form-control" id="loginEmail" required>
+              <div class="invalid-feedback">Please enter a valid email.</div>
+            </div>
+            <div class="mb-3">
+              <label for="loginPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="loginPassword" required>
+              <div class="invalid-feedback">Password must be at least 8 characters.</div>
+            </div>
+            <button type="submit" class="btn btn-success w-100">Login</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="registerModalLabel">Register</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="registerForm">
+            <div class="mb-3">
+              <label for="regName" class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="regName" required>
+              <div class="invalid-feedback">Please enter your full name.</div>
+            </div>
+            <div class="mb-3">
+              <label for="regEmail" class="form-label">Email address</label>
+              <input type="email" class="form-control" id="regEmail" required>
+              <div class="invalid-feedback">Enter a valid email address.</div>
+            </div>
+            <div class="mb-3">
+              <label for="regPassword" class="form-label">Password</label>
+              <input type="password" class="form-control" id="regPassword" required>
+              <div class="invalid-feedback">Password must be at least 8 characters.</div>
+            </div>
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">Confirm Password</label>
+              <input type="password" class="form-control" id="confirmPassword" required>
+              <div class="invalid-feedback">Passwords do not match.</div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Register</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+
+  <main class="py-5">
+    <div class="container">
+      <h1 class="text-center mb-5">Our Reading Club</h1>
+      <section class="mb-5">
+        <h2>Club Reading Schedule</h2>
+        <div class="table-responsive">
+          <table class="table table-striped align-middle">
+            <thead class="table-warning">
+              <tr>
+                <th>Book</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Manager</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>The Hobbit</td>
+                <td><time datetime="2025-03-05">March 5, 2025</time></td>
+                <td>18:00</td>
+                <td>Ulan Maksat</td>
+              </tr>
+              <tr>
+                <td>Little Women</td>
+                <td><time datetime="2025-03-12">March 12, 2025</time></td>
+                <td>18:00</td>
+                <td>Aknur Ondasyn</td>
+              </tr>
+              <tr>
+                <td>Notebook</td>
+                <td><time datetime="2025-03-19">March 19, 2025</time></td>
+                <td>18:00</td>
+                <td>Gulnaz Yeskermes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="mb-5">
+        <h2>Club Contacts</h2>
+        <address>
+          <p><img src="public/images/gps.png" alt="Location" width="20"> Address: Mangilik El Avenue C1, Astana, Kazakhstan</p>
+          <p><img src="public/images/email.png" alt="Email" width="20"> Email: <a href="mailto:club@readrate.com">club@readrate.com</a></p>
+          <p><img src="public/images/contact.png" alt="Phone" width="18"> Phone: +7 (708) 123 45 67</p>
+        </address>
+      </section>
+
+      <section class="mb-5">
+        <h2>Club Managers</h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="profile-card">
+              <img src="public/images/manager1.jpg" alt="Ulan" class="avatar">
+              <div class="info">
+                <h4 class="name">Ulan Maksat</h4>
+                <p class="role">Organizer – Fantasy Club</p>
+                <p>He is passionate about Tolkien and magical adventures. Ulan loves guiding readers through epic quests, mythical creatures, and heroic journeys.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="profile-card">
+              <img src="public/images/manager2.jpg" alt="Aknur" class="avatar">
+              <div class="info">
+                <h4 class="name">Aknur Ondasyn</h4>
+                <p class="role">Host – Classics Club</p>
+                <p>She discusses world literature — from ancient epics to modern masterpieces. Aknur inspires deep conversations about timeless works.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="profile-card">
+              <img src="public/images/manager3.jpg" alt="Gulnaz" class="avatar">
+              <div class="info">
+                <h4 class="name">Gulnaz Yeskermes</h4>
+                <p class="role">Host – Romance Club</p>
+                <p>She explores stories about love and emotions. Gulnaz creates a warm atmosphere where readers connect over heartfelt novels.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-5">
+        <h2>How to Join</h2>
+        <ol>
+          <li>Fill out the <a href="contact.html">registration</a> form.</li>
+          <li>Choose your favorite genre and mention it in the message line.</li>
+          <li>Managers will contact you within a few days.</li>
+          <li>Attend the first meeting.</li>
+        </ol>
+      </section>
+
+      <section class="mb-5">
+        <h2>Donate to the Readers’ Fund</h2>
+        <p>Your support helps us buy new books and organize events.</p>
+        <form class="d-flex flex-column flex-sm-row gap-2 align-items-start">
+          <label class="form-label me-2">Amount (KZT):</label>
+          <input type="number" class="form-control w-auto" min="100" step="100" value="1000">
+          <button type="submit" class="btn btn-warning">Donate</button>
+        </form>
+      </section>
+
+      <section class="mb-5">
+        <h2>What Our Club Says</h2>
+        <div class="text-demo text-left" data-label="Member's Thought">
+          <p>"I love discovering new worlds through our Fantasy Club meetings!"</p>
+        </div>
+        <div class="text-demo text-center" data-label="Club Motto">
+          <p>"Read & Rate – where every story finds its reader."</p>
+        </div>
+        <div class="text-demo text-right" data-label="Organiser's Note">
+          <p>— Ulan Maksat, Fantasy Club Organizer</p>
+        </div>
+        <div class="text-demo text-justify" data-label="Our Mission">
+          <p>Our Reading Club brings people together through books. Each meeting is an opportunity to explore different genres, cultures, and perspectives.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="bg-dark text-light py-5 mt-5 w-100">
+  <div class="container-fluid"> 
+    <div class="row justify-content-center px-3">
+  
+      <div class="col-12 col-md-6 mb-4">
+        <h2 class="fw-bold mb-2">Read & Rate</h2>
+        <p class="fst-italic mb-3">“Every story deserves to be heard — and rated.”</p>
+
+        <div class="d-flex gap-3">
+          <a href="#" class="text-light"><i class="fab fa-facebook fa-lg"></i></a>
+          <a href="#" class="text-light"><i class="fab fa-twitter fa-lg"></i></a>
+          <a href="#" class="text-light"><i class="fab fa-instagram fa-lg"></i></a>
+          <a href="#" class="text-light"><i class="fab fa-tiktok fa-lg"></i></a>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-5 offset-md-1">
+        <p class="mb-1 text-secondary">Developed by:</p>
+
+        <p class="fw-semibold fs-5 mb-3">
+          <a href="#" class="text-warning text-decoration-none" title="Frontend & Design">Aknur</a> ·
+          <a href="#" class="text-info text-decoration-none" title="JavaScript & Logic">Gulnaz</a> ·
+          <a href="#" class="text-success text-decoration-none" title="UI & Integration">Ulan</a>
+        </p>
+
+        <div class="row small text-secondary g-1">
+          <div class="col-6">Aknur — JavaScript & Logic </div>
+          <div class="col-6">Gulnaz — Frontend & DesignJ</div>
+          <div class="col-6">Ulan — UI & Integration</div>
+        </div>
+
+        <p class="text-secondary small mt-3 mb-0">
+          &copy; 2025 Read & Rate — made with ❤️ for book lovers everywhere.
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+</body>
+</html>
